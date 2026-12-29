@@ -1,6 +1,7 @@
 .ql-label.promo {
   --promo-red: #e6212a;
   --promo-blue: #184892;
+  --promo-right-reserve: calc(16.3 * var(--u));
 
   background: var(--promo-red);
   border-radius: calc(5.0 * var(--u));
@@ -10,7 +11,7 @@
 }
 
 .ql-promo-title-bar {
-  width: calc(100% - 16.3 * var(--u));
+  width: calc(100% - var(--promo-right-reserve));
   height: calc(11.4 * var(--u));
   background: #ffffff;
   border-radius: calc(2.0 * var(--u));
@@ -62,7 +63,7 @@
 .ql-promo-body {
   flex: 1;
   min-height: 0;
-  width: calc(100% - 16.3 * var(--u));
+  width: calc(100% - var(--promo-right-reserve));
   display: flex;
   align-items: stretch;
   gap: calc(1.6 * var(--u));

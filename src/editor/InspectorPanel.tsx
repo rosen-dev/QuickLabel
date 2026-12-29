@@ -4,18 +4,26 @@ import {
   ImageDown,
   Loader2,
   RectangleHorizontal,
-  RectangleVertical
+  RectangleVertical,
+  type LucideIcon
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { ExportFormat } from "@/export";
-import type { LabelState, SizePresetKey, TemplateType } from "./types";
 import { HelpTip } from "./inspector/HelpTip";
 import { PriceSection } from "./inspector/PriceSection";
 import { SizeSection } from "./inspector/SizeSection";
 import { TitleSection } from "./inspector/TitleSection";
+import { TEMPLATE_LIST } from "./templates/registry";
+import type { LabelState, SizePresetKey, TemplateType } from "./types";
+
+const TEMPLATE_ICONS: Record<TemplateType, LucideIcon> = {
+  horizontal: RectangleHorizontal,
+  vertical: RectangleVertical,
+  promo: BadgePercent
+};
 
 interface InspectorPanelProps {
   state: LabelState;
@@ -47,18 +55,15 @@ export function InspectorPanel({
             onValueChange={(value) => onTemplateChange(value as TemplateType)}
           >
             <TabsList>
-              <TabsTrigger value="horizontal" className="gap-1 px-1.5">
-                <RectangleHorizontal className="size-3.5" />
-                横版包装
-              </TabsTrigger>
-              <TabsTrigger value="vertical" className="gap-1 px-1.5">
-                <RectangleVertical className="size-3.5" />
-                竖版包装
-              </TabsTrigger>
-              <TabsTrigger value="promo" className="gap-1 px-1.5">
-                <BadgePercent className="size-3.5" />
-                红底促销
-              </TabsTrigger>
+              {TEMPLATE_LIST.map((tpl) => {
+                const Icon = TEMPLATE_ICONS[tpl.key];
+                return (
+                  <TabsTrigger key={tpl.key} value={tpl.key} className="gap-1 px-1.5">
+                    <Icon className="size-3.5" />
+                    {tpl.label}
+                  </TabsTrigger>
+                );
+              })}
             </TabsList>
           </Tabs>
         </section>

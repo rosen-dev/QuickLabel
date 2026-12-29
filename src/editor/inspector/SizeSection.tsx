@@ -1,6 +1,7 @@
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { SIZE_PRESET_OPTIONS, type LabelState, type SizePresetKey } from "../types";
+import { SIZE_PRESET_OPTIONS } from "../templates/registry";
+import type { LabelState, SizePresetKey } from "../types";
 import { getPresetSize } from "../utils";
 
 interface SizeSectionProps {
@@ -13,10 +14,7 @@ export function SizeSection({ state, onPresetChange }: SizeSectionProps) {
     <section className="space-y-3">
       <Label className="text-xs font-semibold text-slate-700">标签尺寸 (mm)</Label>
 
-      <Tabs
-        value={state.presetKey}
-        onValueChange={(key) => onPresetChange(key as SizePresetKey)}
-      >
+      <Tabs value={state.presetKey} onValueChange={(key) => onPresetChange(key as SizePresetKey)}>
         <TabsList>
           {SIZE_PRESET_OPTIONS.map((preset) => {
             const size = getPresetSize(state.template, preset.key);

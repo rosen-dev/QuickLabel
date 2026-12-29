@@ -1,5 +1,6 @@
 import { domToCanvas } from "modern-screenshot";
-import type { TemplateType } from "./types";
+import type { SizePresetKey, TemplateType } from "./types";
+import { getNaturalSize } from "./utils";
 
 const MM_TO_INCH = 25.4;
 
@@ -32,14 +33,12 @@ export async function captureLabelToCanvas(
   element: HTMLElement,
   options: {
     template: TemplateType;
-    widthMm: number;
-    heightMm: number;
+    presetKey: SizePresetKey;
     rotateMinus90: boolean;
     dpi: number;
   }
 ): Promise<HTMLCanvasElement> {
-  const naturalW = options.template === "vertical" ? options.heightMm : options.widthMm;
-  const naturalH = options.template === "vertical" ? options.widthMm : options.heightMm;
+  const { widthMm: naturalW, heightMm: naturalH } = getNaturalSize(options.template, options.presetKey);
   const targetW = Math.round((naturalW / MM_TO_INCH) * options.dpi);
   const targetH = Math.round((naturalH / MM_TO_INCH) * options.dpi);
 

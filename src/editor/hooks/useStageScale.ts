@@ -1,12 +1,12 @@
 import { useEffect, useState, type RefObject } from "react";
-import type { LabelState } from "./types";
-import { getDisplaySize } from "./utils";
+import type { LabelState } from "../types";
+import { getDisplaySize } from "../utils";
 
-type ScaleState = Pick<LabelState, "template" | "isPrintView" | "widthMm" | "heightMm">;
+type ScaleState = Pick<LabelState, "template" | "presetKey" | "isPrintView">;
 
 export function useStageScale(stageRef: RefObject<HTMLElement | null>, state: ScaleState): number {
   const [scale, setScale] = useState<number>(5.5);
-  const { widthMm, heightMm, template, isPrintView } = state;
+  const { template, presetKey, isPrintView } = state;
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -15,9 +15,8 @@ export function useStageScale(stageRef: RefObject<HTMLElement | null>, state: Sc
     const recompute = () => {
       const { widthMm: visualW, heightMm: visualH } = getDisplaySize({
         template,
-        isPrintView,
-        widthMm,
-        heightMm
+        presetKey,
+        isPrintView
       });
       const availW = Math.max(240, stage.clientWidth - 88);
       const availH = Math.max(200, stage.clientHeight - 136);
@@ -35,7 +34,7 @@ export function useStageScale(stageRef: RefObject<HTMLElement | null>, state: Sc
 
     window.addEventListener("resize", recompute);
     return () => window.removeEventListener("resize", recompute);
-  }, [stageRef, widthMm, heightMm, template, isPrintView]);
+  }, [stageRef, template, presetKey, isPrintView]);
 
   return scale;
 }

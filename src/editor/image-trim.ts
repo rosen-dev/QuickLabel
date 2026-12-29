@@ -11,12 +11,11 @@ function isContentPixel(
   alphaThreshold: number,
   whiteThreshold: number
 ): boolean {
-  const a = data[offset + 3];
-  if (a <= alphaThreshold) return false;
   return (
-    data[offset] < whiteThreshold ||
-    data[offset + 1] < whiteThreshold ||
-    data[offset + 2] < whiteThreshold
+    data[offset + 3] > alphaThreshold &&
+    (data[offset] < whiteThreshold ||
+      data[offset + 1] < whiteThreshold ||
+      data[offset + 2] < whiteThreshold)
   );
 }
 
@@ -28,48 +27,33 @@ export function findTrimBounds(
 ): { x: number; y: number; width: number; height: number } | null {
   if (!width || !height) return null;
 
-  let minY = -1;
-  topScan: for (let y = 0; y < height; y++) {
+  const hasContentInRow = (y: number): boolean => {
     const rowOffset = y * width * 4;
     for (let x = 0; x < width; x++) {
-      if (isContentPixel(data, rowOffset + x * 4, alphaThreshold, whiteThreshold)) {
-        minY = y;
-        break topScan;
-      }
+      if (isContentPixel(data, rowOffset + x * 4, alphaThreshold, whiteThreshold)) return true;
     }
-  }
-  if (minY === -1) return null;
+    return false;
+  };
 
-  let maxY = minY;
-  bottomScan: for (let y = height - 1; y >= minY; y--) {
-    const rowOffset = y * width * 4;
-    for (let x = 0; x < width; x++) {
-      if (isContentPixel(data, rowOffset + x * 4, alphaThreshold, whiteThreshold)) {
-        maxY = y;
-        break bottomScan;
-      }
+  const hasContentInCol = (x: number, yStart: number, yEnd: number): boolean => {
+    for (let y = yStart; y <= yEnd; y++) {
+      if (isContentPixel(data, (y * width + x) * 4, alphaThreshold, whiteThreshold)) return true;
     }
-  }
+    return false;
+  };
 
-  let minX = width - 1;
-  leftScan: for (let x = 0; x < width; x++) {
-    for (let y = minY; y <= maxY; y++) {
-      if (isContentPixel(data, (y * width + x) * 4, alphaThreshold, whiteThreshold)) {
-        minX = x;
-        break leftScan;
-      }
-    }
-  }
+  let minY = 0;
+  while (minY < height && !hasContentInRow(minY)) minY++;
+  if (minY === height) return null;
 
-  let maxX = minX;
-  rightScan: for (let x = width - 1; x >= minX; x--) {
-    for (let y = minY; y <= maxY; y++) {
-      if (isContentPixel(data, (y * width + x) * 4, alphaThreshold, whiteThreshold)) {
-        maxX = x;
-        break rightScan;
-      }
-    }
-  }
+  let maxY = height - 1;
+  while (maxY > minY && !hasContentInRow(maxY)) maxY--;
+
+  let minX = 0;
+  while (minX < width - 1 && !hasContentInCol(minX, minY, maxY)) minX++;
+
+  let maxX = width - 1;
+  while (maxX > minX && !hasContentInCol(maxX, minY, maxY)) maxX--;
 
   if (minX === 0 && minY === 0 && maxX === width - 1 && maxY === height - 1) {
     return null;
@@ -124,6 +108,10 @@ export function trimImageMargins(img: HTMLImageElement, options?: TrimOptions): 
     bounds.height
   );
   return out.toDataURL("image/png");
+}
+
+export function hasCachedTrimmedImage(cacheKey: string): boolean {
+  return trimmedCache.has(cacheKey);
 }
 
 export function getCachedTrimmedImage(cacheKey: string): string | null | undefined {

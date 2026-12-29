@@ -1,10 +1,5 @@
-import {
-  PROMO_PRESET_SIZES,
-  STANDARD_PRESET_SIZES,
-  type LabelState,
-  type SizePresetKey,
-  type TemplateType
-} from "./types";
+import { TEMPLATE_CONFIGS } from "./templates/registry";
+import type { LabelDimensions, LabelState, SizePresetKey, TemplateType } from "./types";
 
 export function splitPrice(rawPrice: string): { intPart: string; decPart: string } {
   const raw = String(rawPrice || "").replace(/[^\d.]/g, "");
@@ -14,26 +9,31 @@ export function splitPrice(rawPrice: string): { intPart: string; decPart: string
   return { intPart, decPart };
 }
 
-export function getPresetSize(
-  template: TemplateType,
-  presetKey: SizePresetKey
-): { widthMm: number; heightMm: number } {
-  return template === "promo" ? PROMO_PRESET_SIZES[presetKey] : STANDARD_PRESET_SIZES[presetKey];
+export function getPresetSize(template: TemplateType, presetKey: SizePresetKey): LabelDimensions {
+  return TEMPLATE_CONFIGS[template].presets[presetKey];
+}
+
+export function getNaturalSize(template: TemplateType, presetKey: SizePresetKey): LabelDimensions {
+  const { widthMm, heightMm } = getPresetSize(template, presetKey);
+  if (TEMPLATE_CONFIGS[template].supportsPrintRotation) {
+    return { widthMm: heightMm, heightMm: widthMm };
+  }
+  return { widthMm, heightMm };
 }
 
 export function getDisplaySize(
-  state: Pick<LabelState, "template" | "isPrintView" | "widthMm" | "heightMm">
-): { widthMm: number; heightMm: number } {
-  const isPortrait = state.template === "vertical" && !state.isPrintView;
-  return {
-    widthMm: isPortrait ? state.heightMm : state.widthMm,
-    heightMm: isPortrait ? state.widthMm : state.heightMm
-  };
+  state: Pick<LabelState, "template" | "presetKey" | "isPrintView">
+): LabelDimensions {
+  const { widthMm, heightMm } = getPresetSize(state.template, state.presetKey);
+  const isPortrait = TEMPLATE_CONFIGS[state.template].supportsPrintRotation && !state.isPrintView;
+  return isPortrait ? { widthMm: heightMm, heightMm: widthMm } : { widthMm, heightMm };
 }
 
 export function getLabelUnitRatio(
-  state: Pick<LabelState, "template" | "widthMm" | "heightMm">
+  state: Pick<LabelState, "template" | "presetKey">
 ): number {
-  const base = state.template === "promo" ? PROMO_PRESET_SIZES.md : STANDARD_PRESET_SIZES.md;
-  return Math.min(state.widthMm / base.widthMm, state.heightMm / base.heightMm);
+  const { presets } = TEMPLATE_CONFIGS[state.template];
+  const current = presets[state.presetKey];
+  const base = presets.md;
+  return Math.min(current.widthMm / base.widthMm, current.heightMm / base.heightMm);
 }

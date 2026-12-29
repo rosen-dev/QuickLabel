@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
-import type { LabelState } from "./types";
-import { splitPrice } from "./utils";
+import type { LabelState } from "../types";
+import { splitPrice } from "../utils";
 
 interface PromoLabelLayoutProps {
   state: LabelState;

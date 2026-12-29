@@ -1,6 +1,7 @@
 import { RotateCcw, Smartphone, Ruler } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { TEMPLATE_CONFIGS } from "./templates/registry";
 import type { LabelState } from "./types";
 import { getDisplaySize } from "./utils";
 
@@ -11,14 +12,11 @@ interface StageToolbarProps {
 
 export function StageToolbar({ state, onPrintViewChange }: StageToolbarProps) {
   const { widthMm: displayW, heightMm: displayH } = getDisplaySize(state);
+  const config = TEMPLATE_CONFIGS[state.template];
   const orientationText =
-    state.template === "horizontal"
-      ? "横版贴纸"
-      : state.template === "promo"
-        ? "红底促销 · 横版贴纸"
-        : state.isPrintView
-          ? "竖版 · 横放印刷视角"
-          : "竖版 · 竖向张贴视角";
+    config.supportsPrintRotation && state.isPrintView
+      ? "竖版 · 横放印刷视角"
+      : config.orientationLabel;
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-3 rounded-xl border border-slate-200/80 bg-white/90 px-3 py-1.5 shadow-sm backdrop-blur">
@@ -30,7 +28,7 @@ export function StageToolbar({ state, onPrintViewChange }: StageToolbarProps) {
         <span className="text-slate-500">{orientationText}</span>
       </div>
 
-      {state.template === "vertical" && (
+      {config.supportsPrintRotation && (
         <>
           <div className="h-4 w-px bg-slate-200" />
           <Tooltip>

@@ -1,51 +1,30 @@
-import { useCallback, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { exportLabels, triggerDownload, type ExportFormat } from "@/export";
-import { captureLabelToCanvas } from "./capture-label";
-import { getCachedTrimmedImage, trimImageWithCache } from "./image-trim";
+import { useLabelExport } from "./hooks/useLabelExport";
+import { useStageScale } from "./hooks/useStageScale";
+import { useTrimmedImage } from "./hooks/useTrimmedImage";
 import { InspectorPanel } from "./InspectorPanel";
 import { LabelCanvas } from "./LabelCanvas";
 import { StageToolbar } from "./StageToolbar";
-import {
-  createInitialState,
-  TEMPLATE_DEFAULTS,
-  type LabelState,
-  type SizePresetKey,
-  type TemplateType
-} from "./types";
-import { useStageScale } from "./useStageScale";
-import { getDisplaySize, getPresetSize } from "./utils";
+import { createInitialState, TEMPLATE_CONFIGS } from "./templates/registry";
+import type { LabelState, SizePresetKey, TemplateType } from "./types";
 
 export function EditorApp() {
   const [state, setState] = useState<LabelState>(createInitialState);
-  const [trimmedSrc, setTrimmedSrc] = useState<string>(TEMPLATE_DEFAULTS.horizontal.imageSrc);
-  const [exportingFormat, setExportingFormat] = useState<ExportFormat | null>(null);
-
   const stageRef = useRef<HTMLElement>(null);
   const labelRef = useRef<HTMLDivElement>(null);
-  const trimmedSourceKeyRef = useRef<string>("");
 
   const scale = useStageScale(stageRef, state);
+  const { trimmedSrc, handleImageLoad } = useTrimmedImage(state.imageSrc);
+  const { exportingFormat, handleExport } = useLabelExport(labelRef, state);
 
   const handleTemplateChange = (template: TemplateType) => {
     if (template === state.template) return;
-    const defaults = TEMPLATE_DEFAULTS[template];
-    const cached = getCachedTrimmedImage(defaults.imageSrc);
-
-    if (cached !== undefined) {
-      trimmedSourceKeyRef.current = defaults.imageSrc;
-      setTrimmedSrc(cached || defaults.imageSrc);
-    } else {
-      trimmedSourceKeyRef.current = "";
-      setTrimmedSrc(defaults.imageSrc);
-    }
-
     setState((prev) => ({
       ...prev,
       template,
       isPrintView: false,
-      ...getPresetSize(template, prev.presetKey),
-      ...defaults
+      ...TEMPLATE_CONFIGS[template].defaults
     }));
   };
 
@@ -54,60 +33,7 @@ export function EditorApp() {
   };
 
   const handlePresetChange = (presetKey: SizePresetKey) => {
-    setState((prev) => ({
-      ...prev,
-      presetKey,
-      ...getPresetSize(prev.template, presetKey)
-    }));
-  };
-
-  const handleImageLoad = useCallback(
-    (img: HTMLImageElement) => {
-      if (trimmedSourceKeyRef.current === state.imageSrc) return;
-      trimmedSourceKeyRef.current = state.imageSrc;
-      const trimmed = trimImageWithCache(state.imageSrc, img);
-      if (trimmed) {
-        setTrimmedSrc(trimmed);
-      }
-    },
-    [state.imageSrc]
-  );
-
-  const handleExport = async (format: ExportFormat) => {
-    if (!labelRef.current || exportingFormat) return;
-    setExportingFormat(format);
-    try {
-      const rotateMinus90 = state.template === "vertical" && state.isPrintView;
-      const { widthMm: outWidthMm, heightMm: outHeightMm } = getDisplaySize(state);
-      const baseTitle = state.title1.trim() || state.title2.trim() || state.title3.trim() || "label";
-      const id = `${baseTitle}-${outWidthMm}x${outHeightMm}mm`;
-      const element = labelRef.current;
-
-      const result = await exportLabels(
-        [
-          {
-            id,
-            widthMm: outWidthMm,
-            heightMm: outHeightMm,
-            render: (dpi) =>
-              captureLabelToCanvas(element, {
-                template: state.template,
-                widthMm: state.widthMm,
-                heightMm: state.heightMm,
-                rotateMinus90,
-                dpi
-              })
-          }
-        ],
-        { format, dpi: 300, filename: id }
-      );
-      triggerDownload(result.blob, result.filename);
-    } catch (err) {
-      console.error("Label export failed:", err);
-      window.alert("导出失败，请重试。");
-    } finally {
-      setExportingFormat(null);
-    }
+    setState((prev) => ({ ...prev, presetKey }));
   };
 
   return (

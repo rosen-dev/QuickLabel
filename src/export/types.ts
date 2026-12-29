@@ -4,7 +4,6 @@ export interface ExportLabelItem {
   id: string;
   widthMm: number;
   heightMm: number;
-  cornerRadiusMm?: number;
   copies?: number;
   render: (dpi: number) => Promise<HTMLCanvasElement>;
 }
