@@ -4,12 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QuickLabel</title>
-  <link rel="stylesheet" href="./editor/editor.css" />
+  <link rel="stylesheet" href="./editor/styles/base.css" />
+  <link rel="stylesheet" href="./editor/styles/label-base.css" />
+  <link rel="stylesheet" href="./editor/styles/label-vertical.css" />
+  <link rel="stylesheet" href="./editor/styles/panel.css" />
 </head>
 <body>
   <main class="stage" id="stage">
     <div class="label-shadow" id="labelRotator">
-      <div class="label" id="labelCard">
+      <div class="label has-wholesale" id="labelCard">
         <div class="label-top-area">
           <div class="label-header">
             <div class="label-titles">
@@ -17,28 +20,28 @@
               <div class="label-title-2" id="previewTitle2">玉米蔬菜猪肉水饺</div>
               <div class="label-title-3" id="previewTitle3">1.32千克 66只装</div>
             </div>
-            <div class="price-badge" id="priceBadge">
+            <div class="price-badge">
               <span class="price-int" id="previewInt">19</span>
               <span class="price-dot" id="previewDot"></span>
-              <span class="price-tail" id="previewTail">
+              <div class="price-tail" id="previewTail">
                 <span class="price-dec" id="previewDec">9</span>
                 <span class="price-unit" id="previewUnit">/袋</span>
-              </span>
+              </div>
             </div>
           </div>
           <div class="wholesale-badge" id="wholesaleBadge">
             <span class="wholesale-label">批发价</span>
             <div class="wholesale-main">
-              <span class="wholesale-int" id="previewWholesaleInt">16</span>
-              <span class="wholesale-dot" id="previewWholesaleDot"></span>
-              <div class="wholesale-tail">
-                <span class="wholesale-dec" id="previewWholesaleDec">9</span>
-                <span class="wholesale-unit" id="previewWholesaleUnit">/袋</span>
+              <span class="price-int" id="previewWholesaleInt">16</span>
+              <span class="price-dot" id="previewWholesaleDot"></span>
+              <div class="price-tail" id="previewWholesaleTail">
+                <span class="price-dec" id="previewWholesaleDec">9</span>
+                <span class="price-unit" id="previewWholesaleUnit">/袋</span>
               </div>
             </div>
           </div>
         </div>
-        <div class="label-image-wrap" id="imageWrap">
+        <div class="label-image-wrap">
           <img class="label-image" id="previewImage" src="./assets/sample-dumpling.png" alt="商品图片预览" />
         </div>
       </div>
@@ -47,11 +50,11 @@
 
   <aside class="panel">
     <div class="field">
-      <label>模板</label>
-      <div class="template-group">
-        <button class="template-btn active" type="button" data-template="horizontal">横版包装</button>
-        <button class="template-btn" type="button" data-template="vertical">竖版包装</button>
-        <button class="rotate-btn hidden" id="rotatePreviewBtn" type="button">横放预览 (-90°)</button>
+      <span class="field-label">模板</span>
+      <div class="template-group" role="group" aria-label="模板">
+        <button class="template-btn active" type="button" data-template="horizontal" aria-pressed="true">横版包装</button>
+        <button class="template-btn" type="button" data-template="vertical" aria-pressed="false">竖版包装</button>
+        <button class="rotate-btn hidden" id="rotatePreviewBtn" type="button" aria-pressed="false">横放预览 (-90°)</button>
       </div>
     </div>
 
@@ -98,11 +101,11 @@
     </div>
 
     <div class="field">
-      <label>标签尺寸</label>
-      <div class="preset-group">
-        <button class="preset-btn" type="button" data-w="75" data-h="50">小号<span>75×50</span></button>
-        <button class="preset-btn active" type="button" data-w="90" data-h="60">标准<span>90×60</span></button>
-        <button class="preset-btn" type="button" data-w="120" data-h="80">大号<span>120×80</span></button>
+      <span class="field-label">标签尺寸</span>
+      <div class="preset-group" role="group" aria-label="标签尺寸">
+        <button class="preset-btn" type="button" data-w="75" data-h="50" aria-pressed="false">小号<span>75×50</span></button>
+        <button class="preset-btn active" type="button" data-w="90" data-h="60" aria-pressed="true">标准<span>90×60</span></button>
+        <button class="preset-btn" type="button" data-w="120" data-h="80" aria-pressed="false">大号<span>120×80</span></button>
       </div>
     </div>
 
