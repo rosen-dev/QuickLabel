@@ -1,6 +1,16 @@
-const trimmedUrlCache = new Map();
+export interface TrimOptions {
+  alphaThreshold?: number;
+  whiteThreshold?: number;
+}
 
-function isContentPixel(data, offset, alphaThreshold, whiteThreshold) {
+const trimmedCache = new Map<string, string | null>();
+
+function isContentPixel(
+  data: Uint8ClampedArray,
+  offset: number,
+  alphaThreshold: number,
+  whiteThreshold: number
+): boolean {
   const a = data[offset + 3];
   if (a <= alphaThreshold) return false;
   return (
@@ -10,7 +20,12 @@ function isContentPixel(data, offset, alphaThreshold, whiteThreshold) {
   );
 }
 
-export function findTrimBounds(data, width, height, { alphaThreshold = 10, whiteThreshold = 248 } = {}) {
+export function findTrimBounds(
+  data: Uint8ClampedArray,
+  width: number,
+  height: number,
+  { alphaThreshold = 10, whiteThreshold = 248 }: TrimOptions = {}
+): { x: number; y: number; width: number; height: number } | null {
   if (!width || !height) return null;
 
   let minY = -1;
@@ -68,7 +83,7 @@ export function findTrimBounds(data, width, height, { alphaThreshold = 10, white
   };
 }
 
-export function trimImageToCanvas(img, options) {
+export function trimImageMargins(img: HTMLImageElement, options?: TrimOptions): string | null {
   const w = img.naturalWidth;
   const h = img.naturalHeight;
   if (!w || !h) return null;
@@ -81,7 +96,7 @@ export function trimImageToCanvas(img, options) {
 
   ctx.drawImage(img, 0, 0);
 
-  let data;
+  let data: Uint8ClampedArray;
   try {
     data = ctx.getImageData(0, 0, w, h).data;
   } catch {
@@ -108,67 +123,22 @@ export function trimImageToCanvas(img, options) {
     bounds.width,
     bounds.height
   );
-  return out;
+  return out.toDataURL("image/png");
 }
 
-export function trimImageMargins(img, options) {
-  const out = trimImageToCanvas(img, options);
-  return out ? out.toDataURL("image/png") : null;
+export function getCachedTrimmedImage(cacheKey: string): string | null | undefined {
+  return trimmedCache.get(cacheKey);
 }
 
-function loadOffscreenImage(src) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(`Failed to load image: ${src}`));
-    img.src = src;
-  });
-}
-
-function canvasToObjectUrl(canvas) {
-  return new Promise((resolve) => {
-    canvas.toBlob((blob) => {
-      resolve(blob ? URL.createObjectURL(blob) : null);
-    }, "image/png");
-  });
-}
-
-export function loadTrimmedImageUrl(src, options) {
-  if (!src) return Promise.resolve(src);
-  if (trimmedUrlCache.has(src)) {
-    return trimmedUrlCache.get(src);
+export function trimImageWithCache(
+  cacheKey: string,
+  img: HTMLImageElement,
+  options?: TrimOptions
+): string | null {
+  if (trimmedCache.has(cacheKey)) {
+    return trimmedCache.get(cacheKey) ?? null;
   }
-
-  const task = loadOffscreenImage(src)
-    .then(async (img) => {
-      const trimmedCanvas = trimImageToCanvas(img, options);
-      if (!trimmedCanvas) return src;
-      const blobUrl = await canvasToObjectUrl(trimmedCanvas);
-      return blobUrl || trimmedCanvas.toDataURL("image/png");
-    })
-    .catch((err) => {
-      trimmedUrlCache.delete(src);
-      throw err;
-    });
-
-  trimmedUrlCache.set(src, task);
-  return task;
-}
-
-export function waitForImageElement(img) {
-  if (img.complete) {
-    if (img.naturalWidth > 0 && typeof img.decode === "function") {
-      return img.decode().catch(() => {});
-    }
-    return Promise.resolve();
-  }
-  return new Promise((resolve) => {
-    const done = () => {
-      img.removeEventListener("load", done);
-      img.removeEventListener("error", done);
-      resolve();
-    };
-    img.addEventListener("load", done);
-    img.addEventListener("error", done);
-  });
+  const trimmed = trimImageMargins(img, options);
+  trimmedCache.set(cacheKey, trimmed);
+  return trimmed;
 }

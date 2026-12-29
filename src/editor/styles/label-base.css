@@ -1,5 +1,25 @@
-.label {
-  --label-theme: var(--accent);
+.ql-label-shadow {
+  filter: drop-shadow(0 16px 32px rgba(15, 23, 42, 0.14))
+          drop-shadow(0 2px 6px rgba(15, 23, 42, 0.08));
+  transition: transform 0.25s ease;
+  transform-origin: center center;
+}
+
+.ql-label-shadow.rotated {
+  transform: rotate(-90deg);
+}
+
+.ql-label {
+  --label-theme: #183084;
+  --wholesale: #c82333;
+  --font-cn: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-num: "DIN Alternate", "Bahnschrift", "Arial Black", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  --label-w-mm: 90;
+  --label-h-mm: 60;
+  --scale: 5.5;
+  --ratio: 1;
+  --mm: calc(var(--scale) * 1px);
+  --u: calc(var(--mm) * var(--ratio));
 
   width: calc(var(--label-w-mm) * var(--mm));
   height: calc(var(--label-h-mm) * var(--mm));
@@ -12,9 +32,10 @@
   overflow: hidden;
   position: relative;
   user-select: none;
+  font-family: var(--font-cn);
 }
 
-.label-top-area {
+.ql-label-top-area {
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -23,7 +44,7 @@
   flex-shrink: 0;
 }
 
-.label-header {
+.ql-label-header {
   width: 82%;
   display: flex;
   align-items: stretch;
@@ -36,7 +57,7 @@
   overflow: hidden;
 }
 
-.label-titles {
+.ql-label-titles {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -47,31 +68,31 @@
   padding: calc(0.45 * var(--u)) calc(1.2 * var(--u));
 }
 
-.label-title-1,
-.label-title-2,
-.label-title-3 {
+.ql-label-title-1,
+.ql-label-title-2,
+.ql-label-title-3 {
   color: var(--label-theme);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.label-title-1,
-.label-title-2 {
+.ql-label-title-1,
+.ql-label-title-2 {
   font-size: calc(4.4 * var(--u));
   font-weight: 900;
   line-height: 1.04;
   letter-spacing: -0.01em;
 }
 
-.label-title-3 {
+.ql-label-title-3 {
   font-size: calc(2.55 * var(--u));
   font-weight: 700;
   line-height: 1.08;
   opacity: 0.92;
 }
 
-.price-badge {
+.ql-price-badge {
   flex-shrink: 0;
   background: var(--label-theme);
   color: #ffffff;
@@ -84,14 +105,14 @@
   font-family: var(--font-num);
 }
 
-.price-int {
+.ql-price-int {
   font-size: calc(13.2 * var(--u));
   font-weight: 900;
   line-height: 0.8;
   letter-spacing: -0.05em;
 }
 
-.price-dot {
+.ql-price-dot {
   width: calc(1.65 * var(--u));
   height: calc(1.65 * var(--u));
   background: #ffffff;
@@ -100,7 +121,7 @@
   flex-shrink: 0;
 }
 
-.price-tail {
+.ql-price-tail {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -110,14 +131,14 @@
   margin-left: calc(0.15 * var(--u));
 }
 
-.price-dec {
+.ql-price-dec {
   font-size: calc(7.6 * var(--u));
   font-weight: 900;
   line-height: 0.84;
   letter-spacing: -0.03em;
 }
 
-.price-unit {
+.ql-price-unit {
   font-family: var(--font-cn);
   font-size: calc(2.4 * var(--u));
   font-weight: 800;
@@ -127,7 +148,7 @@
   margin-top: auto;
 }
 
-.wholesale-badge {
+.ql-wholesale-badge {
   flex: 0 0 calc(35.5 * var(--u));
   min-width: 0;
   background: var(--wholesale);
@@ -142,7 +163,7 @@
   overflow: hidden;
 }
 
-.wholesale-label {
+.ql-wholesale-label {
   font-size: calc(3.4 * var(--u));
   font-weight: 900;
   line-height: 1.06;
@@ -153,7 +174,7 @@
   text-align: center;
 }
 
-.wholesale-main {
+.ql-wholesale-main {
   flex: 1;
   min-width: 0;
   height: 100%;
@@ -163,50 +184,50 @@
   font-family: var(--font-num);
 }
 
-.label.has-wholesale:not(.vertical) .label-header {
+.ql-label.has-wholesale:not(.vertical) .ql-label-header {
   flex: 1;
   width: auto;
   min-width: 0;
 }
 
-.label.has-wholesale:not(.vertical) .label-titles {
+.ql-label.has-wholesale:not(.vertical) .ql-label-titles {
   padding: calc(0.55 * var(--u)) calc(0.9 * var(--u));
 }
 
-.label.has-wholesale:not(.vertical) .price-badge {
+.ql-label.has-wholesale:not(.vertical) .ql-price-badge {
   min-width: calc(15.2 * var(--u));
   padding: calc(0.6 * var(--u)) calc(0.95 * var(--u)) calc(0.6 * var(--u)) calc(1.0 * var(--u));
   align-items: center;
 }
 
-.label.has-wholesale:not(.vertical) .price-badge .price-int {
+.ql-label.has-wholesale:not(.vertical) .ql-price-badge .ql-price-int {
   font-size: calc(7.4 * var(--u));
 }
 
-.label.has-wholesale:not(.vertical) .price-badge .price-dot {
+.ql-label.has-wholesale:not(.vertical) .ql-price-badge .ql-price-dot {
   width: calc(0.95 * var(--u));
   height: calc(0.95 * var(--u));
   margin: calc(4.0 * var(--u)) calc(0.22 * var(--u)) 0 calc(0.18 * var(--u));
   align-self: center;
 }
 
-.label.has-wholesale:not(.vertical) .price-badge .price-tail {
+.ql-label.has-wholesale:not(.vertical) .ql-price-badge .ql-price-tail {
   align-self: auto;
-  min-height: calc(5.2 * var(--u));
-  justify-content: space-between;
+  justify-content: center;
   gap: calc(0.3 * var(--u));
   padding: 0;
 }
 
-.label.has-wholesale:not(.vertical) .price-badge .price-dec {
+.ql-label.has-wholesale:not(.vertical) .ql-price-badge .ql-price-dec {
   font-size: calc(3.9 * var(--u));
 }
 
-.label.has-wholesale:not(.vertical) .price-badge .price-unit {
+.ql-label.has-wholesale:not(.vertical) .ql-price-badge .ql-price-unit {
   font-size: calc(1.55 * var(--u));
+  margin-top: 0;
 }
 
-.label-image-wrap {
+.ql-label-image-wrap {
   flex: 1;
   min-height: 0;
   width: 100%;
@@ -218,7 +239,7 @@
   background: transparent;
 }
 
-.label-image {
+.ql-label-image {
   width: 100%;
   height: 100%;
   object-fit: contain;

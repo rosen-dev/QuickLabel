@@ -1,4 +1,4 @@
-.label.vertical {
+.ql-label.vertical {
   width: calc(var(--label-h-mm) * var(--mm));
   height: calc(var(--label-w-mm) * var(--mm));
   padding: calc(3.0 * var(--u)) calc(2.4 * var(--u)) calc(3.0 * var(--u)) calc(2.2 * var(--u));
@@ -6,7 +6,7 @@
   gap: calc(1.8 * var(--u));
 }
 
-.label.vertical .label-top-area {
+.ql-label.vertical .ql-label-top-area {
   width: calc(20.6 * var(--u));
   height: 100%;
   flex-direction: column;
@@ -14,14 +14,14 @@
   gap: calc(1.8 * var(--u));
 }
 
-.label.vertical .label-header {
+.ql-label.vertical .ql-label-header {
   width: 100%;
   height: auto;
   min-height: 0;
   flex-direction: column;
 }
 
-.label.vertical .label-titles {
+.ql-label.vertical .ql-label-titles {
   flex: 0 0 auto;
   min-height: 0;
   align-items: stretch;
@@ -29,16 +29,16 @@
   padding: calc(3.2 * var(--u)) calc(1.0 * var(--u));
 }
 
-.label.vertical .label-title-1,
-.label.vertical .label-title-2 {
+.ql-label.vertical .ql-label-title-1,
+.ql-label.vertical .ql-label-title-2 {
   line-height: 1.08;
 }
 
-.label.vertical .label-title-3 {
+.ql-label.vertical .ql-label-title-3 {
   line-height: 1.12;
 }
 
-.label.vertical .price-badge {
+.ql-label.vertical .ql-price-badge {
   width: 100%;
   min-width: 0;
   min-height: calc(19.5 * var(--u));
@@ -50,35 +50,35 @@
   justify-content: center;
 }
 
-.label.vertical .price-int {
+.ql-label.vertical .ql-price-int {
   font-size: calc(13.8 * var(--u));
   line-height: 0.82;
 }
 
-.label.vertical .price-dot {
+.ql-label.vertical .ql-price-dot {
   width: calc(1.15 * var(--u));
   height: calc(1.15 * var(--u));
   margin: 0 calc(0.18 * var(--u)) calc(0.42 * var(--u)) calc(0.16 * var(--u));
 }
 
-.label.vertical .price-tail {
+.ql-label.vertical .ql-price-tail {
   display: contents;
 }
 
-.label.vertical .price-dec {
+.ql-label.vertical .ql-price-dec {
   font-size: calc(5.2 * var(--u));
   align-self: flex-start;
   margin-top: calc(0.25 * var(--u));
 }
 
-.label.vertical .price-unit {
+.ql-label.vertical .ql-price-unit {
   flex: 0 0 100%;
   text-align: center;
   font-size: calc(2.55 * var(--u));
   margin-top: calc(2.2 * var(--u));
 }
 
-.label.vertical .wholesale-badge {
+.ql-label.vertical .ql-wholesale-badge {
   flex: 0 0 auto;
   width: 100%;
   min-height: calc(29.5 * var(--u));
@@ -89,7 +89,7 @@
   gap: calc(2.2 * var(--u));
 }
 
-.label.vertical .wholesale-label {
+.ql-label.vertical .ql-wholesale-label {
   writing-mode: horizontal-tb;
   text-orientation: mixed;
   font-size: calc(4.0 * var(--u));
@@ -97,7 +97,7 @@
   line-height: 1;
 }
 
-.label.vertical .wholesale-main {
+.ql-label.vertical .ql-wholesale-main {
   flex: 0 0 auto;
   height: auto;
   width: 100%;
@@ -107,51 +107,50 @@
   justify-content: center;
 }
 
-.label.vertical .wholesale-main .price-unit {
+.ql-label.vertical .ql-wholesale-main .ql-price-unit {
   margin-top: calc(2.8 * var(--u));
 }
 
-.label.vertical.has-wholesale .price-badge {
+.ql-label.vertical.has-wholesale .ql-price-badge {
   min-height: calc(10.6 * var(--u));
   padding: calc(0.95 * var(--u)) calc(0.75 * var(--u)) calc(0.9 * var(--u));
   flex-wrap: nowrap;
   align-items: center;
 }
 
-.label.vertical.has-wholesale .price-badge .price-int {
+.ql-label.vertical.has-wholesale .ql-price-badge .ql-price-int {
   font-size: calc(8.6 * var(--u));
   line-height: 0.84;
 }
 
-.label.vertical.has-wholesale .price-badge .price-dot {
+.ql-label.vertical.has-wholesale .ql-price-badge .ql-price-dot {
   width: calc(1.1 * var(--u));
   height: calc(1.1 * var(--u));
   margin: calc(4.6 * var(--u)) calc(0.24 * var(--u)) 0 calc(0.2 * var(--u));
   align-self: center;
 }
 
-.label.vertical.has-wholesale .price-badge .price-tail {
+.ql-label.vertical.has-wholesale .ql-price-badge .ql-price-tail {
   display: flex;
   align-self: auto;
-  min-height: calc(5.9 * var(--u));
-  justify-content: space-between;
+  justify-content: center;
   gap: calc(0.32 * var(--u));
   padding: 0;
 }
 
-.label.vertical.has-wholesale .price-badge .price-dec {
+.ql-label.vertical.has-wholesale .ql-price-badge .ql-price-dec {
   font-size: calc(4.4 * var(--u));
   align-self: auto;
   margin-top: 0;
 }
 
-.label.vertical.has-wholesale .price-badge .price-unit {
+.ql-label.vertical.has-wholesale .ql-price-badge .ql-price-unit {
   flex: 0 0 auto;
   font-size: calc(1.85 * var(--u));
-  margin-top: auto;
+  margin-top: 0;
 }
 
-.label.vertical .label-image-wrap {
+.ql-label.vertical .ql-label-image-wrap {
   height: 100%;
   width: auto;
   min-width: 0;

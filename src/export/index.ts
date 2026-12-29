@@ -1,19 +1,16 @@
-import { createPdfFromPages } from "./pdf.js";
+import { canvasToPngBlob, createPdfFromPages, type PdfPageSource } from "./pdf";
+import type { ExportLabelItem, ExportOptions, ExportResult } from "./types";
 
-function sanitizeFilename(name) {
+export type { ExportFormat, ExportLabelItem, ExportOptions, ExportResult } from "./types";
+
+function sanitizeFilename(name: string): string {
   return String(name || "label").trim().replace(/[\\/:*?"<>|]/g, "_") || "label";
 }
 
-function canvasToPngBlob(canvas) {
-  return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => {
-      if (blob) resolve(blob);
-      else reject(new Error("PNG export failed"));
-    }, "image/png");
-  });
-}
-
-export async function exportLabels(items, options = {}) {
+export async function exportLabels(
+  items: ExportLabelItem[],
+  options: ExportOptions = {}
+): Promise<ExportResult> {
   if (!Array.isArray(items) || items.length === 0) {
     throw new Error("No items to export");
   }
@@ -23,8 +20,7 @@ export async function exportLabels(items, options = {}) {
   const baseName = sanitizeFilename(options.filename || items[0].id);
 
   if (format === "png") {
-    const item = items[0];
-    const canvas = await item.render(dpi);
+    const canvas = await items[0].render(dpi);
     const blob = await canvasToPngBlob(canvas);
     return {
       blob,
@@ -33,7 +29,7 @@ export async function exportLabels(items, options = {}) {
     };
   }
 
-  const pages = [];
+  const pages: PdfPageSource[] = [];
   for (const item of items) {
     const canvas = await item.render(dpi);
     const copies = Math.max(1, Number(item.copies) || 1);
@@ -46,7 +42,7 @@ export async function exportLabels(items, options = {}) {
     }
   }
 
-  const blob = createPdfFromPages(pages);
+  const blob = await createPdfFromPages(pages);
   return {
     blob,
     filename: `${baseName}.pdf`,
@@ -54,7 +50,7 @@ export async function exportLabels(items, options = {}) {
   };
 }
 
-export function triggerDownload(blob, filename) {
+export function triggerDownload(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
