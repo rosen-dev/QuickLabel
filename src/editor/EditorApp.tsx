@@ -10,10 +10,11 @@ import {
   createInitialState,
   TEMPLATE_DEFAULTS,
   type LabelState,
+  type SizePresetKey,
   type TemplateType
 } from "./types";
 import { useStageScale } from "./useStageScale";
-import { clampDimensions, getDisplaySize, resolveLockedSize } from "./utils";
+import { getDisplaySize, getPresetSize } from "./utils";
 
 export function EditorApp() {
   const [state, setState] = useState<LabelState>(createInitialState);
@@ -43,6 +44,7 @@ export function EditorApp() {
       ...prev,
       template,
       isPrintView: false,
+      ...getPresetSize(template, prev.presetKey),
       ...defaults
     }));
   };
@@ -51,20 +53,12 @@ export function EditorApp() {
     setState((prev) => ({ ...prev, [key]: value }));
   };
 
-  const handleSizeChange = (widthMm: number, heightMm: number) => {
-    const safe = clampDimensions(widthMm, heightMm);
-    setState((prev) => ({ ...prev, ...safe }));
-  };
-
-  const handleLockRatioChange = (lockRatio: boolean) => {
-    setState((prev) => {
-      if (!lockRatio) return { ...prev, lockRatio: false };
-      return {
-        ...prev,
-        lockRatio: true,
-        ...resolveLockedSize("width", prev.widthMm)
-      };
-    });
+  const handlePresetChange = (presetKey: SizePresetKey) => {
+    setState((prev) => ({
+      ...prev,
+      presetKey,
+      ...getPresetSize(prev.template, presetKey)
+    }));
   };
 
   const handleImageLoad = useCallback(
@@ -144,8 +138,7 @@ export function EditorApp() {
           exportingFormat={exportingFormat}
           onTemplateChange={handleTemplateChange}
           onFieldChange={handleFieldChange}
-          onSizeChange={handleSizeChange}
-          onLockRatioChange={handleLockRatioChange}
+          onPresetChange={handlePresetChange}
           onExport={handleExport}
         />
       </div>

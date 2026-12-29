@@ -1,0 +1,204 @@
+.ql-label.promo {
+  --promo-red: #e6212a;
+  --promo-blue: #184892;
+
+  background: var(--promo-red);
+  border-radius: calc(5.0 * var(--u));
+  padding: calc(2.6 * var(--u)) calc(3.0 * var(--u)) calc(2.4 * var(--u));
+  gap: calc(1.8 * var(--u));
+  color: #ffffff;
+}
+
+.ql-promo-title-bar {
+  width: calc(100% - 16.3 * var(--u));
+  height: calc(11.4 * var(--u));
+  background: #ffffff;
+  border-radius: calc(2.0 * var(--u));
+  display: flex;
+  align-items: center;
+  padding: 0 calc(2.4 * var(--u));
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.ql-promo-title-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: calc(0.6 * var(--u));
+  overflow: hidden;
+}
+
+.ql-promo-title-main {
+  max-width: 100%;
+  color: #111111;
+  font-size: calc(6.8 * var(--u));
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ql-promo-title-inner.has-sub .ql-promo-title-main {
+  font-size: calc(5.4 * var(--u));
+}
+
+.ql-promo-title-sub {
+  max-width: 100%;
+  color: #334155;
+  font-size: calc(3.1 * var(--u));
+  font-weight: 700;
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ql-promo-body {
+  flex: 1;
+  min-height: 0;
+  width: calc(100% - 16.3 * var(--u));
+  display: flex;
+  align-items: stretch;
+  gap: calc(1.6 * var(--u));
+}
+
+.ql-promo-side {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(1.8 * var(--u));
+}
+
+.ql-promo-main-label {
+  font-size: calc(7.4 * var(--u));
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.ql-promo-retail-box {
+  width: 92%;
+  background: var(--promo-blue);
+  border-radius: calc(2.8 * var(--u));
+  padding: calc(1.8 * var(--u)) calc(1.4 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(1.0 * var(--u));
+  color: #ffffff;
+}
+
+.ql-promo-retail-label {
+  font-size: calc(4.4 * var(--u));
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.ql-promo-retail-value {
+  font-family: var(--font-num);
+  font-size: calc(5.2 * var(--u));
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: baseline;
+  gap: calc(0.55 * var(--u));
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.ql-promo-retail-unit {
+  font-family: var(--font-cn);
+  font-size: calc(4.2 * var(--u));
+  font-weight: 700;
+}
+
+.ql-promo-price {
+  --promo-scale: 1;
+  --ps: calc(var(--u) * var(--promo-scale));
+
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  align-self: center;
+  font-family: var(--font-num);
+  color: #ffffff;
+}
+
+.ql-promo-price-int {
+  font-size: calc(30.5 * var(--ps));
+  font-weight: 800;
+  line-height: 0.74;
+  letter-spacing: -0.04em;
+}
+
+.ql-promo-price-dot {
+  width: calc(4.2 * var(--ps));
+  height: calc(4.2 * var(--ps));
+  border-radius: 9999px;
+  background: #ffffff;
+  flex-shrink: 0;
+  margin: 0 calc(0.15 * var(--ps)) calc(0.1 * var(--ps)) calc(0.5 * var(--ps));
+}
+
+.ql-promo-price-tail {
+  display: inline-flex;
+  align-items: flex-start;
+  height: calc(22.2 * var(--ps));
+}
+
+.ql-promo-price-dec {
+  font-size: calc(15.8 * var(--ps));
+  font-weight: 800;
+  line-height: 0.78;
+  margin-top: 0;
+  margin-left: calc(-1.8 * var(--ps));
+}
+
+.ql-promo-price-unit {
+  font-family: var(--font-cn);
+  font-size: calc(7.8 * var(--ps));
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  align-self: flex-end;
+  margin-left: calc(0.25 * var(--ps));
+  margin-bottom: calc(5.0 * var(--ps));
+}
+
+.ql-promo-image-wrap {
+  position: absolute;
+  top: calc(2.4 * var(--u));
+  right: calc(2.8 * var(--u));
+  bottom: calc(2.0 * var(--u));
+  width: calc(14.5 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ql-promo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 calc(0.35 * var(--u)) calc(0.8 * var(--u)) rgba(15, 23, 42, 0.16));
+}

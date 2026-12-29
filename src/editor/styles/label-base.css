@@ -149,17 +149,17 @@
 }
 
 .ql-wholesale-badge {
-  flex: 0 0 calc(35.5 * var(--u));
+  flex: 0 0 auto;
   min-width: 0;
   background: var(--wholesale);
   color: #ffffff;
   border-radius: calc(2.2 * var(--u));
-  padding: calc(0.45 * var(--u)) calc(1.1 * var(--u));
+  padding: calc(0.45 * var(--u)) calc(1.4 * var(--u)) calc(0.45 * var(--u)) calc(1.1 * var(--u));
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-between;
-  gap: calc(0.8 * var(--u));
+  justify-content: center;
+  gap: calc(0.65 * var(--u));
   overflow: hidden;
 }
 

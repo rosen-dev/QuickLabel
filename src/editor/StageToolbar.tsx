@@ -14,9 +14,11 @@ export function StageToolbar({ state, onPrintViewChange }: StageToolbarProps) {
   const orientationText =
     state.template === "horizontal"
       ? "横版贴纸"
-      : state.isPrintView
-        ? "竖版 · 横放印刷视角"
-        : "竖版 · 竖向张贴视角";
+      : state.template === "promo"
+        ? "红底促销 · 横版贴纸"
+        : state.isPrintView
+          ? "竖版 · 横放印刷视角"
+          : "竖版 · 竖向张贴视角";
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-3 rounded-xl border border-slate-200/80 bg-white/90 px-3 py-1.5 shadow-sm backdrop-blur">

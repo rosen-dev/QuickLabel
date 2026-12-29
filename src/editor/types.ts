@@ -1,8 +1,10 @@
-export type TemplateType = "horizontal" | "vertical";
+export type TemplateType = "horizontal" | "vertical" | "promo";
+export type SizePresetKey = "sm" | "md" | "lg";
 
 export interface LabelState {
   template: TemplateType;
   isPrintView: boolean;
+  presetKey: SizePresetKey;
   title1: string;
   title2: string;
   title3: string;
@@ -13,40 +15,31 @@ export interface LabelState {
   wholesaleUnit: string;
   widthMm: number;
   heightMm: number;
-  lockRatio: boolean;
   imageSrc: string;
 }
 
-export interface SizePreset {
-  key: string;
+export interface SizePresetMeta {
+  key: SizePresetKey;
   label: string;
-  widthMm: number;
-  heightMm: number;
 }
 
-export const ASPECT_RATIO = 3 / 2;
-
-export const SIZE_BOUNDS = {
-  width: { min: 40, max: 200, default: 90 },
-  height: { min: 30, max: 150, default: 60 }
-} as const;
-
-export const LOCKED_SIZE_BOUNDS = {
-  width: {
-    min: Math.max(SIZE_BOUNDS.width.min, Math.ceil(SIZE_BOUNDS.height.min * ASPECT_RATIO)),
-    max: Math.min(SIZE_BOUNDS.width.max, Math.floor(SIZE_BOUNDS.height.max * ASPECT_RATIO))
-  },
-  height: {
-    min: Math.max(SIZE_BOUNDS.height.min, Math.ceil(SIZE_BOUNDS.width.min / ASPECT_RATIO)),
-    max: Math.min(SIZE_BOUNDS.height.max, Math.floor(SIZE_BOUNDS.width.max / ASPECT_RATIO))
-  }
-} as const;
-
-export const SIZE_PRESETS: SizePreset[] = [
-  { key: "sm", label: "小号", widthMm: 75, heightMm: 50 },
-  { key: "md", label: "标准", widthMm: 90, heightMm: 60 },
-  { key: "lg", label: "大号", widthMm: 120, heightMm: 80 }
+export const SIZE_PRESET_OPTIONS: SizePresetMeta[] = [
+  { key: "sm", label: "小号" },
+  { key: "md", label: "标准" },
+  { key: "lg", label: "大号" }
 ];
+
+export const STANDARD_PRESET_SIZES: Record<SizePresetKey, { widthMm: number; heightMm: number }> = {
+  sm: { widthMm: 72, heightMm: 48 },
+  md: { widthMm: 90, heightMm: 60 },
+  lg: { widthMm: 120, heightMm: 80 }
+};
+
+export const PROMO_PRESET_SIZES: Record<SizePresetKey, { widthMm: number; heightMm: number }> = {
+  sm: { widthMm: 72, heightMm: 36 },
+  md: { widthMm: 90, heightMm: 45 },
+  lg: { widthMm: 120, heightMm: 60 }
+};
 
 export const TEMPLATE_DEFAULTS: Record<
   TemplateType,
@@ -71,6 +64,16 @@ export const TEMPLATE_DEFAULTS: Record<
     wholesalePrice: "10.9",
     wholesaleUnit: "/盒",
     imageSrc: "/assets/sample-beef-roll.png"
+  },
+  promo: {
+    title1: "蒙牛",
+    title2: "老冰棍棒冰",
+    title3: "",
+    price: "5.0",
+    unit: "¥",
+    wholesalePrice: "2.8",
+    wholesaleUnit: "¥",
+    imageSrc: "/assets/sample-popsicle.png"
   }
 };
 
@@ -78,10 +81,9 @@ export function createInitialState(): LabelState {
   return {
     template: "horizontal",
     isPrintView: false,
+    presetKey: "md",
     ...TEMPLATE_DEFAULTS.horizontal,
     showWholesale: true,
-    widthMm: SIZE_BOUNDS.width.default,
-    heightMm: SIZE_BOUNDS.height.default,
-    lockRatio: true
+    ...STANDARD_PRESET_SIZES.md
   };
 }

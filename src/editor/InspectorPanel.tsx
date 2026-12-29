@@ -1,4 +1,5 @@
 import {
+  BadgePercent,
   FileDown,
   ImageDown,
   Loader2,
@@ -10,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { ExportFormat } from "@/export";
-import type { LabelState, TemplateType } from "./types";
+import type { LabelState, SizePresetKey, TemplateType } from "./types";
 import { HelpTip } from "./inspector/HelpTip";
 import { PriceSection } from "./inspector/PriceSection";
 import { SizeSection } from "./inspector/SizeSection";
@@ -21,8 +22,7 @@ interface InspectorPanelProps {
   exportingFormat: ExportFormat | null;
   onTemplateChange: (template: TemplateType) => void;
   onFieldChange: <K extends keyof LabelState>(key: K, value: LabelState[K]) => void;
-  onSizeChange: (widthMm: number, heightMm: number) => void;
-  onLockRatioChange: (lockRatio: boolean) => void;
+  onPresetChange: (presetKey: SizePresetKey) => void;
   onExport: (format: ExportFormat) => void;
 }
 
@@ -31,8 +31,7 @@ export function InspectorPanel({
   exportingFormat,
   onTemplateChange,
   onFieldChange,
-  onSizeChange,
-  onLockRatioChange,
+  onPresetChange,
   onExport
 }: InspectorPanelProps) {
   return (
@@ -41,20 +40,24 @@ export function InspectorPanel({
         <section className="space-y-2">
           <div className="flex items-center justify-between">
             <Label className="text-xs font-semibold text-slate-700">包装版式</Label>
-            <HelpTip content="横版适合袋装/扁盒，竖版适合立式盒装；两者共享同一套贴纸尺寸，方便一起印刷。" />
+            <HelpTip content="横版适合袋装/扁盒，竖版适合立式盒装，红底促销采用 2:1 扁长比例适合主推爆款低价。" />
           </div>
           <Tabs
             value={state.template}
             onValueChange={(value) => onTemplateChange(value as TemplateType)}
           >
             <TabsList>
-              <TabsTrigger value="horizontal">
+              <TabsTrigger value="horizontal" className="gap-1 px-1.5">
                 <RectangleHorizontal className="size-3.5" />
                 横版包装
               </TabsTrigger>
-              <TabsTrigger value="vertical">
+              <TabsTrigger value="vertical" className="gap-1 px-1.5">
                 <RectangleVertical className="size-3.5" />
                 竖版包装
+              </TabsTrigger>
+              <TabsTrigger value="promo" className="gap-1 px-1.5">
+                <BadgePercent className="size-3.5" />
+                红底促销
               </TabsTrigger>
             </TabsList>
           </Tabs>
@@ -65,11 +68,7 @@ export function InspectorPanel({
         <Separator />
         <PriceSection state={state} onFieldChange={onFieldChange} />
         <Separator />
-        <SizeSection
-          state={state}
-          onSizeChange={onSizeChange}
-          onLockRatioChange={onLockRatioChange}
-        />
+        <SizeSection state={state} onPresetChange={onPresetChange} />
       </div>
 
       <div className="border-t border-slate-200 bg-slate-50/60 p-4">
